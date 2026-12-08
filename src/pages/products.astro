@@ -5,7 +5,6 @@ import Section from '../components/Section.astro';
 import ModuleCard from '../components/ModuleCard.astro';
 import StatRow from '../components/StatRow.astro';
 
-const BROCHURE = '/player-one-space-brochure.pdf';
 const PRESENTATION = '/player-one-space-company-presentation.pdf';
 
 const buyWays = [
@@ -126,7 +125,7 @@ const specs = [
       </table>
     </div>
     <p class="fineprint reveal">Modelled and design values. Bench tests confirm them through 2026–2027.</p>
-    <a href={BROCHURE} target="_blank" rel="noopener" class="btn btn--ghost reveal" style="margin-top: 1.5rem;">Download brochure (PDF)</a>
+    <a href="mailto:dennis@playeronespace.com?subject=P1S%20datasheet%20request" class="btn btn--ghost reveal" style="margin-top: 1.5rem;">Request the full datasheet (NDA)</a>
   </Section>
 
   <Section eyebrow="Roadmap" title="Up to TRL 6 by end of 2026.<br>Flight proven by 2028." id="roadmap">
@@ -147,11 +146,10 @@ const specs = [
     <div class="cta-block reveal">
       <span class="bracket-label" style="margin-bottom: 0;">Next Step</span>
       <h2 class="cta-block__title">Want the full picture?</h2>
-      <p class="lead">Add P1S Buddy and P1S PELTAST-X to your next mission. Sales and documentation: <a href="mailto:dennis@playeronespace.com">dennis@playeronespace.com</a></p>
+      <p class="lead">Add P1S Buddy and P1S PELTAST-X to your next mission. Datasheets are shared under NDA. Sales: <a href="mailto:dennis@playeronespace.com">dennis@playeronespace.com</a></p>
       <div class="cta-block__btns">
         <a href="mailto:dennis@playeronespace.com" class="btn btn--primary">Talk to Sales</a>
         <a href={PRESENTATION} target="_blank" rel="noopener" class="btn btn--ghost">Company presentation (PDF)</a>
-        <a href={BROCHURE} target="_blank" rel="noopener" class="btn btn--ghost">Brochure (PDF)</a>
       </div>
     </div>
   </Section>

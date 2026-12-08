@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
 ---
 <BaseLayout
   title="Contact — Player One Space"
@@ -19,7 +20,7 @@ import Section from '../components/Section.astro';
       <div class="contact__col">
         <span class="bracket-label">Sales and documentation</span>
         <a href="mailto:dennis@playeronespace.com" class="contact__email">dennis@playeronespace.com</a>
-        <p class="contact__who">Dennis Silin, Head of Sales · <a href="/player-one-space-brochure.pdf" target="_blank" rel="noopener">Brochure (PDF)</a></p>
+        <p class="contact__who">Dennis Silin, Head of Sales · Datasheets under NDA</p>
       </div>
       <div class="contact__col">
         <span class="bracket-label">Investors and partners</span>
@@ -34,6 +35,10 @@ import Section from '../components/Section.astro';
         </div>
       </div>
     </div>
+  </Section>
+
+  <Section>
+    <SubscribeForm />
   </Section>
 </BaseLayout>
 

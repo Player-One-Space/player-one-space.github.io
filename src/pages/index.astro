@@ -6,6 +6,7 @@ import StatRow from '../components/StatRow.astro';
 import ProductCard from '../components/ProductCard.astro';
 import ModuleCard from '../components/ModuleCard.astro';
 import BlogCard from '../components/BlogCard.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
 import Sequence from '../components/Sequence.astro';
 
 const BLOG_URL = 'https://blog.playeronespace.com';
@@ -221,7 +222,9 @@ const homeLd = [
     )}
     <div class="blog-actions reveal">
       <a href="https://blog.playeronespace.com/" target="_blank" rel="noopener" class="btn btn--ghost">Read the Blog</a>
-      <a href="https://blog.playeronespace.com/subscribe" target="_blank" rel="noopener" class="btn btn--primary">Subscribe</a>
+    </div>
+    <div style="margin-top: clamp(2rem, 4vw, 3rem);">
+      <SubscribeForm />
     </div>
   </Section>
 

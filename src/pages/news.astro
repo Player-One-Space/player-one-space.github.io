@@ -2,8 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
 
-const BROCHURE = '/player-one-space-brochure.pdf';
 const PRESENTATION = '/player-one-space-company-presentation.pdf';
 
 interface Item {
@@ -39,7 +39,7 @@ const news: Item[] = [
   },
   {
     date: 'November 2026', tag: 'Product',
-    title: 'Unit specifications and brochure',
+    title: 'Unit specifications',
     body: 'We published the specifications for both units. P1S Buddy is 2.4 kg, runs on 25 W orbit average and sees a 10 cm object in sunlight at 83 km. P1S PELTAST-X is a 2U module with 470 N·s of total impulse from 250 mL of water.',
     img: '/images/buddy-front.jpg', imgAlt: 'P1S Buddy camera unit', imgFit: 'cover',
     link: { href: '/products/#specs', label: 'See the specs' },
@@ -179,7 +179,10 @@ const tags = ['All', ...Array.from(new Set(news.map((n) => n.tag)))];
       ))}
     </ol>
     <div class="press reveal">
-      <p>Press and media: <a href="mailto:dima@playeronespace.com">dima@playeronespace.com</a> · <a href={PRESENTATION} target="_blank" rel="noopener">Company presentation (PDF)</a> · <a href={BROCHURE} target="_blank" rel="noopener">Product brochure (PDF)</a></p>
+      <p>Press and media: <a href="mailto:dima@playeronespace.com">dima@playeronespace.com</a> · <a href={PRESENTATION} target="_blank" rel="noopener">Company presentation (PDF)</a></p>
+    </div>
+    <div style="margin-top: clamp(2.5rem, 5vw, 4rem);">
+      <SubscribeForm title="Get the news by email." />
     </div>
   </Section>
 </BaseLayout>

@@ -1,0 +1,50 @@
+---
+// Blog sign-up. Posts the email to our Substack (blog.playeronespace.com).
+// Substack sends a confirmation email; the reader lands on the Substack page.
+interface Props {
+  title?: string;
+  sub?: string;
+}
+const {
+  title = 'Get our updates by email.',
+  sub = 'New blog posts and company news. Unsubscribe any time.',
+} = Astro.props;
+---
+<div class="subscribe reveal">
+  <div class="subscribe__text">
+    <span class="bracket-label">Newsletter</span>
+    <h3 class="subscribe__title">{title}</h3>
+    <p>{sub}</p>
+  </div>
+  <form class="subscribe__form" action="https://blog.playeronespace.com/api/v1/free?nojs=true" method="post" target="_blank">
+    <label class="sr-only" for="subscribe-email">Email address</label>
+    <input id="subscribe-email" type="email" name="email" placeholder="you@company.com" required autocomplete="email" />
+    <button type="submit" class="btn btn--primary">Subscribe</button>
+  </form>
+</div>
+
+<style>
+  .subscribe {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 3rem;
+    align-items: end; border: 1px solid var(--line); padding: clamp(1.6rem, 3.5vw, 3rem);
+  }
+  .subscribe__title {
+    font-size: clamp(1.35rem, 2.4vw, 2rem); letter-spacing: -0.03em; line-height: 1.1;
+    text-transform: none; margin: 1rem 0 0.75rem;
+  }
+  .subscribe__text p { margin: 0; }
+  .subscribe__form { display: flex; gap: 0.5rem; }
+  .subscribe__form input {
+    flex: 1; min-width: 0; padding: 0.9rem 1rem;
+    background: rgba(6, 6, 7, 0.35); color: var(--text);
+    border: 1px solid var(--line-hi); border-radius: var(--radius);
+    font-family: var(--font-mono); font-size: 0.9rem;
+  }
+  .subscribe__form input::placeholder { color: var(--text-dim); }
+  .subscribe__form input:focus { outline: none; border-color: var(--accent); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 760px) {
+    .subscribe { grid-template-columns: 1fr; }
+    .subscribe__form { flex-direction: column; }
+  }
+</style>
